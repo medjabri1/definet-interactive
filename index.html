@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Definet</title>
+
+  <!-- Google Fonts — non-render-blocking (page renders immediately with system fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined"
+        rel="stylesheet" media="print" onload="this.media='all'">
+  <!-- Fallback if JS disabled -->
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+  </noscript>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+
+  <!-- Fallback icon style so text shows even before Google Icons load -->
+  <style>
+    .material-icons-outlined {
+      font-family: 'Material Icons Outlined', monospace;
+      font-style: normal; font-weight: normal;
+      display: inline-block; line-height: 1;
+      text-transform: none; letter-spacing: normal;
+      word-wrap: normal; white-space: nowrap;
+      direction: ltr; -webkit-font-smoothing: antialiased;
+    }
+  </style>
+</head>
+<body class="is-login">
+
+  <!-- ═══════════════════════════════════════════════════════
+       LOGIN SCREEN  (shown when body.is-login)
+  ═══════════════════════════════════════════════════════ -->
+  <div id="login-screen"></div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       APP SHELL  (shown when body.is-app)
+  ═══════════════════════════════════════════════════════ -->
+  <div id="app-shell" hidden>
+
+    <!-- Side Navigation -->
+    <nav id="sidenav" class="sidenav"></nav>
+
+    <!-- Main area -->
+    <div class="app-main">
+
+      <!-- Top Bar -->
+      <header id="topbar" class="topbar"></header>
+
+      <!-- Router Outlet -->
+      <main id="router-outlet" class="page-body"></main>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       MODAL LAYER
+  ═══════════════════════════════════════════════════════ -->
+  <div id="modal-layer" hidden>
+    <div class="modal-backdrop"></div>
+    <div id="modal-container" class="modal-container"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       TOAST NOTIFICATIONS
+  ═══════════════════════════════════════════════════════ -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       Global JS error display (shows any runtime error on screen)
+  ═══════════════════════════════════════════════════════ -->
+  <script>
+    window.onerror = function(msg, src, line, col, err) {
+      var d = document.createElement('div');
+      d.style.cssText = 'position:fixed;top:0;left:0;right:0;background:#D93025;color:#fff;' +
+        'padding:12px 16px;font:13px/1.4 monospace;z-index:99999;white-space:pre-wrap;';
+      d.textContent = '⚠ JS Error: ' + msg +
+        '\n  File: ' + (src || '').split('/').pop() +
+        '  Line: ' + line;
+      document.body.appendChild(d);
+    };
+  </script>
+
+  <!-- JS — order matters -->
+  <script src="js/state.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="components/notifications.js"></script>
+  <script src="components/sidenav.js"></script>
+  <script src="components/topbar.js"></script>
+  <script src="components/stepper.js"></script>
+  <script src="components/accordion.js"></script>
+  <script src="components/modals.js"></script>
+  <script src="pages/login.js"></script>
+  <script src="pages/messagerie.js"></script>
+  <script src="pages/dashboard.js"></script>
+  <script src="pages/liste-familles.js"></script>
+  <script src="pages/synthese-famille.js"></script>
+  <script src="pages/detail-famille.js"></script>
+  <script src="pages/fiche-individu.js"></script>
+  <script src="pages/fiche-enfant.js"></script>
+  <script src="pages/creation-famille.js"></script>
+  <script src="pages/details-bancaires.js"></script>
+  <script src="pages/details-comptes.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

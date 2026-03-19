@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Definet — Test</title>
+  <style>
+    body { font-family: sans-serif; background: #f0f4ff; margin: 0; padding: 40px; }
+    h1   { color: #0D5BBE; }
+    .box { background: white; border-radius: 12px; padding: 24px; margin-bottom: 16px;
+           box-shadow: 0 2px 8px rgba(0,0,0,.1); max-width: 500px; }
+    .ok  { color: green; font-weight: bold; }
+    .err { color: red;   font-weight: bold; }
+    pre  { background: #f5f5f5; padding: 10px; border-radius: 6px; font-size: 12px; overflow: auto; }
+  </style>
+</head>
+<body>
+
+  <h1>Definet — Diagnostic</h1>
+
+  <div class="box">
+    <h2>1. HTML/CSS</h2>
+    <p class="ok">✔ HTML renders correctly (you can read this)</p>
+    <p class="ok">✔ CSS inline works (blue title, white box)</p>
+  </div>
+
+  <div class="box">
+    <h2>2. Local CSS files</h2>
+    <p id="css-result">Checking…</p>
+    <link rel="stylesheet" href="css/tokens.css" onload="document.getElementById('css-result').innerHTML='<span class=ok>✔ tokens.css loaded</span>'" onerror="document.getElementById('css-result').innerHTML='<span class=err>✘ tokens.css FAILED to load</span>'">
+  </div>
+
+  <div class="box">
+    <h2>3. JavaScript (inline)</h2>
+    <p id="js-inline" class="ok">✔ Inline JS runs</p>
+    <script>
+      document.getElementById('js-inline').textContent = '✔ Inline JS runs';
+      document.getElementById('js-inline').className = 'ok';
+    </script>
+  </div>
+
+  <div class="box">
+    <h2>4. External JS file</h2>
+    <p id="js-ext">Checking…</p>
+    <script src="js/state.js" onerror="document.getElementById('js-ext').innerHTML='<span class=err>✘ js/state.js FAILED — JS files cannot load (file:// restriction?)</span>'"></script>
+    <script>
+      if (typeof State !== 'undefined') {
+        document.getElementById('js-ext').innerHTML = '<span class="ok">✔ js/state.js loaded — State is defined</span>';
+      } else {
+        document.getElementById('js-ext').innerHTML = '<span class="err">✘ state.js loaded but State is not defined (syntax error?)</span>';
+      }
+    </script>
+  </div>
+
+  <div class="box">
+    <h2>5. Google Fonts (requires internet)</h2>
+    <p id="fonts-result">Checking…</p>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap"
+          rel="stylesheet"
+          onload="document.getElementById('fonts-result').innerHTML='<span class=ok>✔ Google Fonts loaded</span>'"
+          onerror="document.getElementById('fonts-result').innerHTML='<span class=err>✘ Google Fonts failed (offline or blocked — this is OK, fonts are optional)</span>'">
+  </div>
+
+  <div class="box">
+    <h2>6. Summary</h2>
+    <pre id="summary">Running checks…</pre>
+    <script>
+      window.addEventListener('load', function() {
+        document.getElementById('summary').textContent =
+          'User Agent: ' + navigator.userAgent + '\n' +
+          'Location: ' + location.href + '\n' +
+          'Protocol: ' + location.protocol;
+      });
+    </script>
+  </div>
+
+</body>
+</html>
